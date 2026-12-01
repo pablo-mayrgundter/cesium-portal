@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>cesium-portal smoke host</title>
+    <style>
+      html, body { margin: 0; background: #223; }
+      canvas { display: block; width: 640px; height: 480px; }
+      /* The guest renders at the host's size but is never seen itself. */
+      iframe { position: absolute; left: -10000px; top: 0; width: 640px; height: 480px; border: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- A minimal host for checking the guest end to end in dev: no three.js,
+         just a WebGL2 canvas, portal-netgl's receiver and one camera over
+         index.ifc's site (46.9° N, 8.25° E). Not part of the build. -->
+    <canvas id="host" width="640" height="480"></canvas>
+    <iframe id="guest" src="./index.html"></iframe>
+    <script type="module" src="/src/smoke.ts"></script>
+  </body>
+</html>

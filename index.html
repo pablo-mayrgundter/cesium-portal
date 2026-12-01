@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cesium Earth (Portal guest)</title>
+    <style>
+      html, body, #cesium { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+      /* Cesium's widgets.css normally supplies this; without it the canvas
+         keeps its 300×150 intrinsic size and Cesium renders at that size. */
+      #cesium .cesium-widget, #cesium canvas { width: 100%; height: 100%; display: block; }
+      /* Credits are the host's to show (src/credits.ts). */
+      #credits { display: none; }
+      #status { font: 14px system-ui, sans-serif; padding: 1em; color: #555; }
+    </style>
+    <!-- Relative so it resolves under any deploy base. Set before Cesium.js
+         loads: Cesium reads it to find Workers/, Assets/ and ThirdParty/. -->
+    <script>window.CESIUM_BASE_URL = new URL('cesium/', document.baseURI).href</script>
+    <script src="cesium/Cesium.js"></script>
+  </head>
+  <body>
+    <div id="cesium"></div>
+    <div id="credits"></div>
+    <div id="status"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
