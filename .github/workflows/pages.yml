@@ -1,6 +1,6 @@
-# Build the guest and publish it on GitHub Pages, where Share's Earth layer
-# embeds it as a cross-origin iframe (bldrs-ai/Share#2403, #2405).
-# Requires Pages enabled with "GitHub Actions" as the source.
+# Build the guest and publish it to the gh-pages branch, which GitHub Pages
+# serves; Share's Earth layer embeds it from there as a cross-origin iframe
+# (bldrs-ai/Share#2403, #2405). Same deploy as portal's own pages.yml.
 name: pages
 
 on:
@@ -9,16 +9,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: gh-pages
+  cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,15 +27,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - name: Deploy to gh-pages
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          path: dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          folder: dist

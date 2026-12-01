@@ -56,5 +56,6 @@ unit tests, `npm run check` type-checks, `npm run build` writes `dist/`.
 
 ## Deploy
 
-`.github/workflows/pages.yml` builds and publishes `dist/` to GitHub Pages on
-every push to `main`. Pages must be enabled with "GitHub Actions" as the source.
+`.github/workflows/pages.yml` builds `dist/` on every push to `main` and
+publishes it to the `gh-pages` branch, as portal does; Pages serves that
+branch.
